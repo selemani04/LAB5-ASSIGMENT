@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Course Allocations</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <!-- DataTables -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css">
+
+    <style>
+        body {
+            display: flex;
+        }
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: #1f2d3d;
+            color: white;
+            padding: 15px;
+        }
+        .sidebar a {
+            display: block;
+            color: white;
+            margin: 10px 0;
+            text-decoration: none;
+        }
+        .content {
+            flex: 1;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h5>Admin Panel</h5>
+    <a href="#">Dashboard</a>
+    <a href="#">Manage Users</a>
+    <a href="#">Manage Instructors</a>
+    <a href="#">Manage Students</a>
+    <a href="#">Manage Courses</a>
+    <a href="#">Manage Results</a>
+    <a href="#" class="fw-bold">Manage Allocations</a>
+</div>
+
+<!-- Content -->
+<div class="content">
+    <h4>Manage Course Allocations</h4>
+
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <label>Select Year</label>
+            <select class="form-control">
+                <option>2025</option>
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <label>Select Semester</label>
+            <select class="form-control">
+                <option>Semester 1</option>
+            </select>
+        </div>
+
+        <div class="col-md-3 mt-4">
+            <button class="btn btn-primary">View Allocations</button>
+        </div>
+    </div>
+
+    <button class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-target="#allocationModal">
+        + Add New Allocation
+    </button>
+
+    <!-- Table -->
+    <table id="allocationTable" class="display">
+        <thead>
+            <tr>
+                <th>Instructor</th>
+                <th>Course</th>
+                <th>Year</th>
+                <th>Semester</th>
+                <th>Edit</th>
+                <th>Drop</th>
+                <th>Enrolled Students</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Dr. Smith</td>
+                <td>CSC101 - Intro to Programming</td>
+                <td>2025</td>
+                <td>1</td>
+                <td><button class="btn btn-warning btn-sm">Edit</button></td>
+                <td><button class="btn btn-danger btn-sm">Drop</button></td>
+                <td><button class="btn btn-info btn-sm">View</button></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="allocationModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5>Add New Allocation</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <form>
+                    <div class="mb-2">
+                        <label>Instructor</label>
+                        <select class="form-control">
+                            <option>Dr. Smith</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-2">
+                        <label>Course</label>
+                        <select class="form-control">
+                            <option>CSC101 - Intro to Programming</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-2">
+                        <label>Year</label>
+                        <input type="text" class="form-control" value="2025">
+                    </div>
+
+                    <div class="mb-2">
+                        <label>Semester</label>
+                        <input type="text" class="form-control" value="1">
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button class="btn btn-primary">Save Allocation</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    $(document).ready(function() {
+        $('#allocationTable').DataTable();
+    });
+</script>
+
+</body>
+</html>
